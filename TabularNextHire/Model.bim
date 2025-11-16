@@ -1,0 +1,491 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-NI",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/Leandro;DW_NextH",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "Leandro",
+            "database": "DW_NextH"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "kind": "SQL",
+          "path": "leandro;DW_NextH",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "VW_HechosPostulaciones",
+        "columns": [
+          {
+            "name": "ID_Postulaciones",
+            "dataType": "int64",
+            "sourceColumn": "ID_Postulaciones"
+          },
+          {
+            "name": "ID_Municipio",
+            "dataType": "int64",
+            "sourceColumn": "ID_Municipio"
+          },
+          {
+            "name": "ID_Habilidades",
+            "dataType": "int64",
+            "sourceColumn": "ID_Habilidades"
+          },
+          {
+            "name": "ID_Postulante",
+            "dataType": "int64",
+            "sourceColumn": "ID_Postulante"
+          },
+          {
+            "name": "ID_Fecha",
+            "dataType": "int64",
+            "sourceColumn": "ID_Fecha"
+          },
+          {
+            "name": "ID_Plaza",
+            "dataType": "int64",
+            "sourceColumn": "ID_Plaza"
+          },
+          {
+            "name": "ID_Empresa",
+            "dataType": "int64",
+            "sourceColumn": "ID_Empresa"
+          },
+          {
+            "name": "ID_Estado",
+            "dataType": "int64",
+            "sourceColumn": "ID_Estado"
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "Valor"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_HechosPostulaciones = Source{[Schema=\"dbo\",Item=\"VW_HechosPostulaciones\"]}[Data]",
+                "in",
+                "    dbo_VW_HechosPostulaciones"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimTiempo",
+        "columns": [
+          {
+            "name": "ID_Fecha",
+            "dataType": "int64",
+            "sourceColumn": "ID_Fecha"
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha"
+          },
+          {
+            "name": "Dia",
+            "dataType": "int64",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "Nombre_Dia",
+            "dataType": "string",
+            "sourceColumn": "Nombre_Dia"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "Nombre_Mes",
+            "dataType": "string",
+            "sourceColumn": "Nombre_Mes"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Año",
+            "dataType": "int64",
+            "sourceColumn": "Año"
+          },
+          {
+            "name": "Semana",
+            "dataType": "int64",
+            "sourceColumn": "Semana"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimTiempo = Source{[Schema=\"dbo\",Item=\"VW_DimTiempo\"]}[Data]",
+                "in",
+                "    dbo_VW_DimTiempo"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimPostulante",
+        "columns": [
+          {
+            "name": "ID_Postulante",
+            "dataType": "int64",
+            "sourceColumn": "ID_Postulante"
+          },
+          {
+            "name": "Cedula",
+            "dataType": "string",
+            "sourceColumn": "Cedula"
+          },
+          {
+            "name": "Nombre",
+            "dataType": "string",
+            "sourceColumn": "Nombre"
+          },
+          {
+            "name": "Apellidos",
+            "dataType": "string",
+            "sourceColumn": "Apellidos"
+          },
+          {
+            "name": "Sexo",
+            "dataType": "string",
+            "sourceColumn": "Sexo"
+          },
+          {
+            "name": "Correo",
+            "dataType": "string",
+            "sourceColumn": "Correo"
+          },
+          {
+            "name": "Telefono",
+            "dataType": "string",
+            "sourceColumn": "Telefono"
+          },
+          {
+            "name": "Fecha_Nacimiento",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha_Nacimiento"
+          },
+          {
+            "name": "Direccion",
+            "dataType": "string",
+            "sourceColumn": "Direccion"
+          },
+          {
+            "name": "Experiencia_Laboral",
+            "dataType": "string",
+            "sourceColumn": "Experiencia_Laboral"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimPostulante = Source{[Schema=\"dbo\",Item=\"VW_DimPostulante\"]}[Data]",
+                "in",
+                "    dbo_VW_DimPostulante"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimPlaza",
+        "columns": [
+          {
+            "name": "ID_Plaza",
+            "dataType": "int64",
+            "sourceColumn": "ID_Plaza"
+          },
+          {
+            "name": "Codigo",
+            "dataType": "string",
+            "sourceColumn": "Codigo"
+          },
+          {
+            "name": "Salario",
+            "dataType": "double",
+            "sourceColumn": "Salario"
+          },
+          {
+            "name": "Descripcion",
+            "dataType": "string",
+            "sourceColumn": "Descripcion"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimPlaza = Source{[Schema=\"dbo\",Item=\"VW_DimPlaza\"]}[Data]",
+                "in",
+                "    dbo_VW_DimPlaza"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimMunicipio",
+        "columns": [
+          {
+            "name": "ID_Municipio",
+            "dataType": "int64",
+            "sourceColumn": "ID_Municipio"
+          },
+          {
+            "name": "Codigo",
+            "dataType": "string",
+            "sourceColumn": "Codigo"
+          },
+          {
+            "name": "Nombre_Municipio",
+            "dataType": "string",
+            "sourceColumn": "Nombre_Municipio"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimMunicipio = Source{[Schema=\"dbo\",Item=\"VW_DimMunicipio\"]}[Data]",
+                "in",
+                "    dbo_VW_DimMunicipio"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimHabilidades",
+        "columns": [
+          {
+            "name": "ID_Habilidades",
+            "dataType": "int64",
+            "sourceColumn": "ID_Habilidades"
+          },
+          {
+            "name": "Codigo",
+            "dataType": "string",
+            "sourceColumn": "Codigo"
+          },
+          {
+            "name": "Nombre_Habilidad",
+            "dataType": "string",
+            "sourceColumn": "Nombre_Habilidad"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimHabilidades = Source{[Schema=\"dbo\",Item=\"VW_DimHabilidades\"]}[Data]",
+                "in",
+                "    dbo_VW_DimHabilidades"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimEstado",
+        "columns": [
+          {
+            "name": "ID_Estado",
+            "dataType": "int64",
+            "sourceColumn": "ID_Estado"
+          },
+          {
+            "name": "Descripcion",
+            "dataType": "string",
+            "sourceColumn": "Descripcion"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimEstado = Source{[Schema=\"dbo\",Item=\"VW_DimEstado\"]}[Data]",
+                "in",
+                "    dbo_VW_DimEstado"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "VW_DimEmpresa",
+        "columns": [
+          {
+            "name": "ID_Empresa",
+            "dataType": "int64",
+            "sourceColumn": "ID_Empresa"
+          },
+          {
+            "name": "Codigo",
+            "dataType": "string",
+            "sourceColumn": "Codigo"
+          },
+          {
+            "name": "Nombre_Empresa",
+            "dataType": "string",
+            "sourceColumn": "Nombre_Empresa"
+          },
+          {
+            "name": "Direccion",
+            "dataType": "string",
+            "sourceColumn": "Direccion"
+          },
+          {
+            "name": "Telefono",
+            "dataType": "string",
+            "sourceColumn": "Telefono"
+          },
+          {
+            "name": "Correo",
+            "dataType": "string",
+            "sourceColumn": "Correo"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Leandro;DW_NextH\",",
+                "    dbo_VW_DimEmpresa = Source{[Schema=\"dbo\",Item=\"VW_DimEmpresa\"]}[Data]",
+                "in",
+                "    dbo_VW_DimEmpresa"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "885cd1c8-c414-4b3f-b73a-624f5b4b30af",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Estado",
+        "toTable": "VW_DimEstado",
+        "toColumn": "ID_Estado"
+      },
+      {
+        "name": "66c478fa-f02f-4e3b-814f-5f03282d0851",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Empresa",
+        "toTable": "VW_DimEmpresa",
+        "toColumn": "ID_Empresa"
+      },
+      {
+        "name": "b657f35e-a9ad-4536-bba8-1f1d60cda668",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Postulante",
+        "toTable": "VW_DimPostulante",
+        "toColumn": "ID_Postulante"
+      },
+      {
+        "name": "2b19f31e-690e-4d80-b57a-8256434c4988",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Habilidades",
+        "toTable": "VW_DimHabilidades",
+        "toColumn": "ID_Habilidades",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "342188dd-a522-4d59-9119-ddf563f62989",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Municipio",
+        "toTable": "VW_DimMunicipio",
+        "toColumn": "ID_Municipio",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "d430b39c-3da7-4993-a8a4-67a101a1f746",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Plaza",
+        "toTable": "VW_DimPlaza",
+        "toColumn": "ID_Plaza",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "de906aa5-fd06-4a20-8cb2-845a4f779d14",
+        "fromTable": "VW_HechosPostulaciones",
+        "fromColumn": "ID_Fecha",
+        "toTable": "VW_DimTiempo",
+        "toColumn": "ID_Fecha",
+        "crossFilteringBehavior": "bothDirections"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
